@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0A0F1E;
+      --navy2:  #111827;
+      --slate:  #3D4A6B;
+      --silver: #8B9BB4;
+      --gold:   #C9A84C;
+      --gold2:  #E8C96C;
+      --offwhite: #F0EDE6;
+      --white:  #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--offwhite);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 5vw;
+      background: rgba(10,15,30,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.4rem;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--silver);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.25s;
+    }
+
+    nav ul a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10rem 5vw 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 60vw;
+      height: 60vw;
+      max-width: 700px;
+      max-height: 700px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.6rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 9vw, 7.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      color: var(--white);
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+    }
+
+    .hero-name span {
+      display: inline-block;
+      position: relative;
+      color: var(--offwhite);
+    }
+
+    .hero-name span::after {
+      content: '';
+      position: absolute;
+      bottom: 4px; left: 0;
+      width: 0; height: 3px;
+      background: var(--gold);
+      animation: lineGrow 0.9s 1.2s forwards;
+    }
+
+    .hero-tagline {
+      margin-top: 2rem;
+      max-width: 520px;
+      font-size: 1.05rem;
+      color: var(--silver);
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.7s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 2.8rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.95s forwards;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .btn:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes lineGrow {
+      to { width: 100%; }
+    }
+
+    /* ── SECTION SHELL ── */
+    section {
+      padding: 6rem 5vw;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.7rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-rule {
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--silver);
+      margin-bottom: 1.2rem;
+      font-size: 0.97rem;
+    }
+
+    .about-text p strong {
+      color: var(--offwhite);
+      font-weight: 500;
+    }
+
+    .about-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      border: 1px solid rgba(201,168,76,0.18);
+      padding: 1.6rem 1.4rem;
+      background: rgba(255,255,255,0.02);
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--silver);
+    }
+
+    /* ── EDUCATION ── */
+    .edu-section {
+      background: var(--navy2);
+    }
+
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+      max-width: 760px;
+    }
+
+    .edu-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.8rem;
+      align-items: start;
+      padding: 2rem 2rem;
+      border-left: 2px solid var(--gold);
+      background: rgba(255,255,255,0.02);
+      transition: background 0.25s;
+    }
+
+    .edu-card:hover { background: rgba(201,168,76,0.05); }
+
+    .edu-icon {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .edu-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--gold);
+      padding: 0.2rem 0.7rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-degree {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+
+    .edu-detail {
+      font-size: 0.85rem;
+      color: var(--silver);
+      line-height: 1.6;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      padding: 2rem 1.8rem;
+      border: 1px solid rgba(201,168,76,0.14);
+      background: rgba(255,255,255,0.025);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s, background 0.25s;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.35s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201,168,76,0.4);
+      background: rgba(201,168,76,0.04);
+    }
+
+    .skill-card:hover::before { width: 100%; }
+
+    .skill-icon {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-desc {
+      font-size: 0.82rem;
+      color: var(--silver);
+      line-height: 1.65;
+    }
+
+    /* ── SERVICES ── */
+    .services-section {
+      background: var(--navy2);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-item {
+      padding: 2.4rem 2rem;
+      border-top: 2px solid var(--gold);
+      background: rgba(255,255,255,0.015);
+    }
+
+    .service-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: rgba(201,168,76,0.2);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .service-name {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--offwhite);
+      margin-bottom: 0.7rem;
+      text-transform: uppercase;
+    }
+
+    .service-desc {
+      font-size: 0.83rem;
+      color: var(--silver);
+      line-height: 1.7;
+    }
+
+    /* ── CONTACT ── */
+    .contact-inner {
+      max-width: 640px;
+    }
+
+    .contact-inner p {
+      color: var(--silver);
+      font-size: 0.97rem;
+      margin-bottom: 2.4rem;
+      line-height: 1.8;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      padding: 1.4rem 1.8rem;
+      border: 1px solid rgba(201,168,76,0.18);
+      background: rgba(255,255,255,0.02);
+      text-decoration: none;
+      transition: border-color 0.25s, background 0.25s, transform 0.2s;
+    }
+
+    .contact-link:hover {
+      border-color: rgba(201,168,76,0.5);
+      background: rgba(201,168,76,0.05);
+      transform: translateX(6px);
+    }
+
+    .contact-link-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .contact-link-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .contact-link-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .contact-link-value {
+      font-size: 0.97rem;
+      color: var(--offwhite);
+      font-weight: 400;
+    }
+
+    .contact-email {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.25s;
+    }
+
+    .contact-email:hover { border-color: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 5vw;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--slate);
+    }
+
+    footer span { letter-spacing: 0.06em; }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* ── SAMPLES ── */
+    .samples-section { background: var(--navy2); }
+
+    .samples-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 2.4rem;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--silver);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.8rem 1.6rem;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+      margin-bottom: -1px;
+    }
+
+    .tab-btn:hover { color: var(--offwhite); }
+    .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+    .sample-panel { display: none; }
+    .sample-panel.active { display: block; }
+
+    .sample-card {
+      border: 1px solid rgba(201,168,76,0.14);
+      background: rgba(255,255,255,0.02);
+      padding: 2rem 2.2rem;
+      margin-bottom: 1.4rem;
+      position: relative;
+    }
+
+    .sample-type-tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--gold);
+      padding: 0.2rem 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .sample-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+
+    .sample-context {
+      font-size: 0.75rem;
+      color: var(--silver);
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .sample-body {
+      font-size: 0.9rem;
+      color: var(--offwhite);
+      line-height: 1.8;
+      border-left: 2px solid rgba(201,168,76,0.3);
+      padding-left: 1.2rem;
+    }
+
+    .sample-body strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .sample-body em {
+      color: var(--silver);
+      font-style: italic;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-stat-grid { grid-template-columns: 1fr 1fr; }
+      nav ul { gap: 1.2rem; }
+    }
+
+    @media (max-width: 480px) {
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Portfolio</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#samples">Samples</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <p class="hero-eyebrow">Writer · Developer · Researcher</p>
+    <h1 class="hero-name">
+      Words that <span>Work.</span><br>
+      Code that <span>Delivers.</span>
+    </h1>
+    <p class="hero-tagline">
+      I bring meticulous attention to every project — from compelling copy that converts, 
+      to clean web experiences that perform. Precision isn't a preference; it's a standard.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn">Get in touch</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">Who I Am</p>
+    <h2 class="section-title">Built on Craft &amp; Commitment</h2>
+    <div class="section-rule"></div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm a <strong>writer, researcher, and web developer</strong> with a reputation 
+          for delivering work that exceeds expectations — every single time. My background 
+          spans content creation, in-depth research, and front-end development, giving me 
+          a versatile edge few bring to the table.
+        </p>
+        <p>
+          What sets me apart isn't just the breadth of skills — it's the <strong>perfectionism 
+          that runs through everything I do</strong>. Deadlines are met. Quality is non-negotiable. 
+          Every project receives the same relentless care, whether it's a single blog post 
+          or a full website build.
+        </p>
+        <p>
+          I believe great work isn't accidental. It's the result of <strong>hard work, 
+          thoughtful process, and a commitment to never settling</strong> for good enough 
+          when excellent is within reach.
+        </p>
+      </div>
+
+      <div class="about-stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">5+</div>
+          <div class="stat-label">Core Skills</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Qualifications</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Commitment</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Attention to Detail</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- EDUCATION -->
+  <section class="edu-section" id="education">
+    <p class="section-label">Academic Background</p>
+    <h2 class="section-title">Education</h2>
+    <div class="section-rule"></div>
+
+    <div class="edu-list">
+
+      <div class="edu-card">
+        <div class="edu-icon">🎓</div>
+        <div>
+          <span class="edu-badge">Completed</span>
+          <h3 class="edu-degree">A-Levels (Advanced Level)</h3>
+          <p class="edu-detail">
+            Successfully completed A-Level qualifications, demonstrating advanced academic 
+            aptitude and the ability to engage with complex, subject-specific material at a 
+            pre-university standard. A-Levels required independent thinking, strong research 
+            skills, and consistent discipline — all of which directly inform how I approach 
+            professional work today.
+          </p>
+        </div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-icon">📘</div>
+        <div>
+          <span class="edu-badge">Completed</span>
+          <h3 class="edu-degree">O-Levels (Ordinary Level)</h3>
+          <p class="edu-detail">
+            Completed O-Level qualifications, providing a rigorous foundation across core 
+            academic disciplines. This phase cultivated analytical thinking, clear written 
+            communication, and the study habits that continue to underpin every project 
+            I take on.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">What I Bring</p>
+    <h2 class="section-title">Skills &amp; Strengths</h2>
+    <div class="section-rule"></div>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-icon">✍️</div>
+        <h3 class="skill-name">Copywriting</h3>
+        <p class="skill-desc">
+          Crafting words that move people — whether it's a landing page headline, 
+          an ad, or brand messaging. Copy that's persuasive, clear, and true to 
+          the brand voice.
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🔍</div>
+        <h3 class="skill-name">Research Writing</h3>
+        <p class="skill-desc">
+          Turning complex topics into well-structured, accurate, and readable content. 
+          From academic-style papers to detailed articles, every piece is thoroughly 
+          sourced and carefully written.
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">💻</div>
+        <h3 class="skill-name">Web Development</h3>
+        <p class="skill-desc">
+          Building clean, functional websites from the ground up. Comfortable with 
+          front-end development — creating experiences that look great and work 
+          seamlessly across devices.
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🔩</div>
+        <h3 class="skill-name">Hard Work</h3>
+        <p class="skill-desc">
+          Not just a buzzword — a genuine commitment to putting in whatever time 
+          and effort a project requires. No shortcuts, no excuses, just results 
+          delivered to the highest standard.
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🎯</div>
+        <h3 class="skill-name">Perfectionism</h3>
+        <p class="skill-desc">
+          Every comma, every pixel, every line of code gets reviewed. Perfectionism 
+          means clients receive work they're proud to put their name on — because 
+          I'm proud to put mine on it first.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- SERVICES -->
+  <section class="services-section" id="services">
+    <p class="section-label">What I Offer</p>
+    <h2 class="section-title">Services</h2>
+    <div class="section-rule"></div>
+
+    <div class="services-grid">
+
+      <div class="service-item">
+        <div class="service-num">01</div>
+        <h3 class="service-name">Copywriting &amp; Content</h3>
+        <p class="service-desc">
+          Website copy, product descriptions, email campaigns, social media content, 
+          and brand messaging — written to engage, convert, and last.
+        </p>
+      </div>
+
+      <div class="service-item">
+        <div class="service-num">02</div>
+        <h3 class="service-name">Research &amp; Long-Form Writing</h3>
+        <p class="service-desc">
+          Essays, reports, blog articles, white papers, and academic writing. 
+          Deep research, clear structure, and reliable sourcing — every time.
+        </p>
+      </div>
+
+      <div class="service-item">
+        <div class="service-num">03</div>
+        <h3 class="service-name">Web Development</h3>
+        <p class="service-desc">
+          Custom websites built with clean code. From personal portfolios to 
+          business landing pages — functional, fast, and designed to impress.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- WRITING SAMPLES -->
+  <section class="samples-section" id="samples">
+    <p class="section-label">Work Samples</p>
+    <h2 class="section-title">Writing Portfolio</h2>
+    <div class="section-rule"></div>
+
+    <div class="samples-tabs">
+      <button class="tab-btn active" onclick="showTab('ads')">Ad Copy</button>
+      <button class="tab-btn" onclick="showTab('landing')">Landing Page</button>
+      <button class="tab-btn" onclick="showTab('product')">Product Descriptions</button>
+    </div>
+
+    <!-- AD COPY -->
+    <div class="sample-panel active" id="tab-ads">
+
+      <div class="sample-card">
+        <span class="sample-type-tag">Social Media Ad — Fashion Brand</span>
+        <h3 class="sample-title">Stop Scrolling. Start Wearing.</h3>
+        <p class="sample-context">Instagram ad for a premium streetwear brand targeting 18–28 year olds.</p>
+        <div class="sample-body">
+          <strong>Stop scrolling. Start wearing.</strong><br><br>
+          You've pinned the aesthetic. You've saved the inspo. Now it's time to actually own it.<br><br>
+          Introducing the <strong>Heritage Drop</strong> — limited run, full statement. Cut from heavyweight cotton. Built to outlast trends. Designed for people who don't follow them.<br><br>
+          <em>48 hours. Then it's gone.</em><br><br>
+          → Shop the Drop [link]
+        </div>
+      </div>
+
+      <div class="sample-card">
+        <span class="sample-type-tag">Google Search Ad — SaaS Product</span>
+        <h3 class="sample-title">Your Reports Shouldn't Take All Day</h3>
+        <p class="sample-context">PPC ad copy for a data reporting tool targeting small business owners.</p>
+        <div class="sample-body">
+          <strong>Headline 1:</strong> Reports Done in Minutes, Not Hours<br>
+          <strong>Headline 2:</strong> Connect. Automate. Share. Done.<br>
+          <strong>Headline 3:</strong> Try Free — No Credit Card Needed<br><br>
+          <strong>Description:</strong> Stop building reports by hand. DataFlow pulls your numbers, formats your dashboards, and delivers insights your team actually understands. Join 12,000+ businesses already saving 6+ hours a week.
+        </div>
+      </div>
+
+      <div class="sample-card">
+        <span class="sample-type-tag">Email Subject Lines — E-commerce</span>
+        <h3 class="sample-title">5 Subject Lines for a Flash Sale</h3>
+        <p class="sample-context">A/B test options written for a home goods brand's 24-hour sale campaign.</p>
+        <div class="sample-body">
+          1. <strong>Your cart is getting cold.</strong> (Urgency + personalization)<br>
+          2. <strong>24 hours. Up to 40% off. Go.</strong> (Direct, punchy)<br>
+          3. <strong>We don't do sales often. Here's why this one's different.</strong> (Curiosity)<br>
+          4. <strong>The sale starts now — and ends before you remember it.</strong> (FOMO)<br>
+          5. <strong>Everything your home needs. Nothing it doesn't. On sale.</strong> (Brand voice)
+        </div>
+      </div>
+
+    </div>
+
+    <!-- LANDING PAGE COPY -->
+    <div class="sample-panel" id="tab-landing">
+
+      <div class="sample-card">
+        <span class="sample-type-tag">Hero Section — Productivity App</span>
+        <h3 class="sample-title">FocusFlow — "Do More by Doing Less"</h3>
+        <p class="sample-context">Above-the-fold copy for a productivity app targeting freelancers and remote workers.</p>
+        <div class="sample-body">
+          <strong>The to-do list that actually gets done.</strong><br><br>
+          Most productivity apps add to your stress. FocusFlow removes it.<br><br>
+          We built a tool for the way your brain actually works — short bursts, clear priorities, zero clutter. No endless task lists. No notifications that pull you away. Just a clean, simple system that keeps you moving.<br><br>
+          <em>Used by 30,000+ freelancers, designers, and remote teams worldwide.</em><br><br>
+          <strong>→ Start Free — Takes 60 Seconds to Set Up</strong>
+        </div>
+      </div>
+
+      <div class="sample-card">
+        <span class="sample-type-tag">Features Section — Fintech Startup</span>
+        <h3 class="sample-title">ClearBank — "Banking that explains itself"</h3>
+        <p class="sample-context">Features section copy for a digital bank targeting first-time account holders.</p>
+        <div class="sample-body">
+          <strong>Your money, finally making sense.</strong><br><br>
+          <strong>See where it goes.</strong> Every transaction is automatically sorted, labelled, and explained — no jargon, no fine print. Just a clear picture of your finances.<br><br>
+          <strong>Save without thinking.</strong> Set a goal. We'll quietly move money towards it every time you get paid. You won't miss it. You will notice it.<br><br>
+          <strong>Alerts that matter.</strong> Not every notification needs your attention. Ours only shows up when something actually requires it — like a suspicious charge or a bill that's gone up.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PRODUCT DESCRIPTIONS -->
+    <div class="sample-panel" id="tab-product">
+
+      <div class="sample-card">
+        <span class="sample-type-tag">Product Description — Skincare</span>
+        <h3 class="sample-title">Midnight Repair Serum</h3>
+        <p class="sample-context">E-commerce product description for a premium skincare brand targeting women aged 28–45.</p>
+        <div class="sample-body">
+          <strong>While you sleep, this works.</strong><br><br>
+          Most serums make promises. The Midnight Repair Serum keeps them.<br><br>
+          Formulated with <strong>2% Retinol</strong>, <strong>Hyaluronic Acid</strong>, and a proprietary blend of botanical extracts, it targets fine lines, uneven tone, and dullness at the cellular level — so you wake up to skin that actually looks like it rested.<br><br>
+          No fragrance. No fillers. No compromises.<br><br>
+          <em>30ml | Apply 2–3 drops nightly to cleansed skin | Suitable for all skin types</em><br><br>
+          <strong>Results visible in 14 days. Or your money back.</strong>
+        </div>
+      </div>
+
+      <div class="sample-card">
+        <span class="sample-type-tag">Product Description — Tech Accessory</span>
+        <h3 class="sample-title">ProDesk Wireless Charging Pad</h3>
+        <p class="sample-context">Amazon-style product description for a tech accessories brand.</p>
+        <div class="sample-body">
+          <strong>One surface. Everything charged.</strong><br><br>
+          Tired of cable clutter and hunting for the right adapter? The ProDesk Charging Pad lets you drop your phone, earbuds, and watch in one place and walk away. That's it.<br><br>
+          <strong>15W fast charging</strong> keeps your devices topped up without the wait. The slim, matte-finish design sits cleanly on any desk without looking like tech hardware. Because it shouldn't have to.<br><br>
+          ✓ Compatible with all Qi-enabled devices<br>
+          ✓ Built-in foreign object detection<br>
+          ✓ 1.5m braided cable included<br><br>
+          <em>Available in Slate, Sand, and Midnight Black.</em>
+        </div>
+      </div>
+
+      <div class="sample-card">
+        <span class="sample-type-tag">Product Description — Food & Beverage</span>
+        <h3 class="sample-title">Cold Brew Coffee Concentrate</h3>
+        <p class="sample-context">Product copy for a specialty coffee brand sold through DTC subscription.</p>
+        <div class="sample-body">
+          <strong>Real coffee. Zero compromise. Ready in 30 seconds.</strong><br><br>
+          This isn't instant coffee wearing a suit. Our Cold Brew Concentrate starts with single-origin beans, slow-steeped for 20 hours, then carefully bottled at peak flavour.<br><br>
+          The result? <strong>Rich, smooth, naturally sweet coffee</strong> — with none of the bitterness and all of the depth. Dilute with water or milk. Add ice. Done.<br><br>
+          <em>Each bottle makes 8 servings | 150mg caffeine per serving | No preservatives | Refrigerate after opening</em>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    function showTab(id) {
+      document.querySelectorAll('.sample-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      event.target.classList.add('active');
+    }
+  </script>
+
+  <hr class="divider" />
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Let's Talk</p>
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="section-rule"></div>
+
+    <div class="contact-inner">
+      <p>
+        Ready to work with someone who takes your project as seriously as you do? 
+        Whether you need sharp copy, thorough research, or a well-built website — 
+        I'm here and I deliver. Drop me a message and let's get started.
+      </p>
+
+      <div class="contact-links">
+
+        <a class="contact-link" href="mailto:us04045@gmail.com">
+          <div class="contact-link-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="M2 7l10 7 10-7"/>
+            </svg>
+          </div>
+          <div class="contact-link-text">
+            <span class="contact-link-label">Email</span>
+            <span class="contact-link-value">us04045@gmail.com</span>
+          </div>
+        </a>
+
+        <a class="contact-link" href="https://www.linkedin.com/in/muhammad-usman-sharif-562112286/" target="_blank" rel="noopener noreferrer">
+          <div class="contact-link-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </div>
+          <div class="contact-link-text">
+            <span class="contact-link-label">LinkedIn</span>
+            <span class="contact-link-value">Muhammad Usman Sharif</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 — All Rights Reserved</span>
+    <span>Crafted with care</span>
+  </footer>
+
+</body>
+</html>
